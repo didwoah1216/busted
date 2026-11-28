@@ -1,0 +1,14 @@
+[Unit]
+Description=Busted - Contribution evaluation backend
+After=network-online.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/busted/backend
+EnvironmentFile=/etc/contrib-eval.env
+ExecStart=/home/ec2-user/busted/backend/target/release/contrib-backend
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
